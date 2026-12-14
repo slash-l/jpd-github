@@ -2,6 +2,8 @@ package com.example.jfrog.maven.app_maven;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.http.MediaType;
+import org.springframework.web.util.HtmlUtils;
 
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
@@ -33,9 +35,10 @@ public class AppMavenApplication {
 		return "Hello JFrog China! How are you";
 	}
 
-	@GetMapping(value = "/userName/{name}")
+	@GetMapping(value = "/userName/{name}", produces = MediaType.TEXT_PLAIN_VALUE)
 	public String getUserName(@PathVariable String name){
-		return "Hello" + name;
+		// return "Hello " + HtmlUtils.htmlEscape(name);
+		return "Hello " + name;
 	}
 
 	public static void main(String[] args) {
